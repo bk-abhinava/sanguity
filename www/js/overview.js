@@ -520,7 +520,7 @@ function ovRecord() {
   const all = EV.filter(e => e.k === "exercise" && !e.hidden && e.ts <= Date.now()), end = all.length ? Math.max(...all.map(e => e.ts)) : 0;
   const works = all.filter(e => e.ts > end - 30 * DAY);
   if (recent.length || works.length) {
-    const rc = el("div", {class: "card", id: "ovRecent"}, ovHead("Recent activity"),
+    const rc = el("div", {class: "card", id: "ovRecent"}, ovHead("Recent records"),
       ...recent.map(e => recentRow(e.k, e.title, ovShortD(e.ts), e.sub, {"data-id": e.id, ...pressable(ev => openFrom(ev.currentTarget, () => openEvent(e)))})));
     if (works.length) {
       const min = works.reduce((m, e) => m + ((DATA.details[e.id] || {}).minutes || 0), 0);
@@ -529,7 +529,7 @@ function ovRecord() {
         {id: "ovWorkouts", ...pressable(() => { setPeriod("30d"); pickTab("health"); })}));
     }
     right.push(rc);
-  } else right.push(ovEmpty("Recent activity", "The latest visits, results and other clinical records appear here.", "ovRecent"));
+  } else right.push(ovEmpty("Recent records", "The latest visits, results and other clinical records appear here.", "ovRecent"));
   // insurance costs (#1279): its h2 in its card, as Key labs' and Body and activity's are (a group of its own, #331, not an h3
   // under Recent). Your share first, a figure and its months as a sparkline (a grey line, the latest month's dot in
   // --measure, the colour of your share in Costs' chart), then what insurance paid and what was billed as rows of the ledger; in its foot, as the featured trend's, the date

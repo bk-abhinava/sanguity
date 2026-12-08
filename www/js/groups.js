@@ -87,7 +87,7 @@ const SG_PAGES = {
     {id: "dashboard", title: "Dashboard", icon: "layout-dashboard", part: "Dashboard and labs", who: "profile", place: "settings", has: ["sec-overview", "sec-trends", "sec-health", "sec-costs", "sec-tabs", "sec-summary"],
      finds: [["Overview tiles", "sec-overview", "key labs home readings start from a condition choose conditions preset use most measured add"], ["Tabs", "sec-tabs", "edit order hide show", "editor"],
        ["Labs", "sec-trends", "lab charts labs selected at first saved views add view no default"],
-       ["Body and activity", "sec-health", "workouts visits exercise title contains count"], ["Costs", "sec-costs", "tax year starts month report"]]},
+       ["Exercise", "sec-health", "workouts visits exercise title contains count"], ["Costs", "sec-costs", "tax year starts month report"]]},
     {id: "labs", title: "Labs and ranges", icon: "ruler", part: "Dashboard and labs", who: "profile", place: "settings", has: ["sec-names", "labmatches", "sec-ranges"], words: "reference ranges normal high low add",
      finds: [["Names", "sec-names", "name nicknames rename lab names result sources records shown"],   // ("name": a field "Name" here finds it before General's "Name of this server", #524)
        ["Lab name matches", "labmatches", "same test match matched charted with keep separate own test move results add change remove forget aliases import results " +
@@ -103,7 +103,7 @@ const SG_PAGES = {
      words: "doctor appointment print pdf download questions changes since another lab trend", finds: [["Measures ticked at first", "sumTicked", "home readings watch"]]},
     {id: "export", title: "Export everything", icon: "download", part: "Sharing", place: "sharing", has: ["export"], needs: "editor", why: "A profile's owners and editors can export it.",
      words: "download backup zip copy"},
-    {id: "activity", title: "Activity", icon: "scroll-text", part: "Sharing", place: "sharing", has: ["activity"], needs: "owner", why: "A profile's activity is for its owners.",
+    {id: "activity", title: "Who changed what", icon: "scroll-text", part: "Sharing", place: "sharing", has: ["activity"], needs: "owner", why: "A profile's activity is for its owners.",
      words: "log who opened viewed changes audit"},
   ]},
   /* Settings (#991): You (the Account page's two groups, and Display) and Install (the Admin page's groups, for admins
@@ -163,7 +163,7 @@ const SG_PAGES = {
     {id: "backups", title: "Backups", icon: "archive", part: "Install", admin: true, has: ["backups", "bk-files"], place: "admin", words: "backup restore back up now make check show all fewer " +
       "schedule how often daily weekly off keep newest many oldest replaced delete now before-restore what a restore replaced kept days",   // #200 (#595: Restore's; #532: its schedule's; and each field's and segmented control's label finds its place)
      finds: [["Folder and key", "bk-files", "backups and logging folder encryption key file keys where kept mounted"]]},
-    {id: "logs", title: "Logs and activity", icon: "logs", part: "Install", admin: true, has: ["logging", "installLog"], place: "admin",
+    {id: "logs", title: "Server logs", icon: "logs", part: "Install", admin: true, has: ["logging", "installLog"], place: "admin",
      words: "install activity log sign-ins failed audit",   // (Install activity's, the group's own title before; its card's now)
      finds: [["Logging", "logging", "backups and logs log output docker security activity kept days how long delete older log level debug trace"]]},
     {id: "connected", title: "Connected sources (experimental)", icon: "app-window", part: "Install", admin: true, has: ["cs-switch", "admin", "sec-sync", "directory"],
